@@ -11,29 +11,25 @@ use App\Models\User;
 class AuthController extends Controller
 {
     public function login(Request $request){
-          //1. validation
-           //we are checking the the email and password is correct or not
-          
+           
         $request->validate([
             'email'=>'required|email',
             'password'=>'required'
         ]);
 
-
-        //2. Find user  //match the email
-        $users=User::Where('email',$request->email)->first();
+        $users = User::Where('email', $request->email)->first();
 
 
-        
-        //3. check password
        if(!$users || !Hash::check($request->password, $users->password))
         return response()->json([
        'message'=>'Invalid credentials'
-       ],401);
+       ], 401);
 
+       $token = $users->createToken('api-token')->plainTextToken;
        return response ()->json([
         'message'=>'Login succefully',
-        'user'=>'$users'
+        'token'=>$token,
+        'user'=>$users
       ]);
 
 
@@ -41,7 +37,7 @@ class AuthController extends Controller
     }
 
     public function register(Request $request)
-{
+    {
     $request->validate([
         'name'=>'required',
         'email'=>'required|email|unique:users',
