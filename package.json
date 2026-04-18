@@ -1,4 +1,5 @@
 {
+<<<<<<< HEAD
   "name": "task_ui",
   "private": true,
   "version": "0.0.0",
@@ -27,4 +28,26 @@
     "globals": "^17.4.0",
     "vite": "^8.0.4"
   }
+=======
+    "$schema": "https://www.schemastore.org/package.json",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "build": "vite build",
+        "dev": "vite"
+    },
+    "devDependencies": {
+        "@tailwindcss/vite": "^4.0.0",
+        "axios": "^1.11.0",
+        "concurrently": "^9.0.1",
+        "laravel-vite-plugin": "^2.0.0",
+        "tailwindcss": "^4.0.0",
+        "vite": "^7.0.7"
+    },
+    "dependencies": {
+        "@vitejs/plugin-react": "^5.2.0",
+        "react": "^19.2.5",
+        "react-dom": "^19.2.5"
+    }
+>>>>>>> 10ec856b8c8ae35a51f075982816d704a3f41603
 }
