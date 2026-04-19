@@ -54,14 +54,33 @@ class TaskController extends Controller
 
     }
 
-    public function destroy($id){
-        $task = Task::findorFail($id);
+    // public function destroy($id){
+    //     $task = Task::findorFail($id);
+    //     $task->delete();
+
+    //     return response()->json([
+    //         'message'=>"Task Deleted"
+    //     ]);
+    // }
+
+    public function destroy($id)
+{
+    try {
+        $task = Task::findOrFail($id);
         $task->delete();
 
         return response()->json([
-            'message'=>"Task Deleted"
-        ]);
+            'status' => true,
+            'message' => 'Task deleted successfully'
+        ], 200);
+
+    } catch (\Exception $e) {
+        return response()->json([
+            'status' => false,
+            'message' => 'Task not found or already deleted'
+        ], 404);
     }
+}
 
     public function show($id){
         $task = auth()->user()->tasks()->findorFail($id);
